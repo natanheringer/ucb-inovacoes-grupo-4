@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — UCB Smart Assistant</title>
+  <link rel="stylesheet" href="estilo1.css">
+</head>
+<body>
+  <main class="auth-wrap" aria-labelledby="title">
+    <aside class="auth-visual" aria-hidden="false">
+      <div class="brand">
+        <div class="logo-box">Logo</div>
+        <div>
+          <div style="font-weight:700;font-size:18px">UCB Smart Assistant</div>
+          <div style="font-size:13px;opacity:0.9">Acesso seguro</div>
+        </div>
+      </div>
+
+      <h1 id="title">Login</h1>
+      <p class="lead">Entre na sua conta para acessar o UCB Smart Assistant. Se não tiver conta, clique em "Criar conta".</p>
+    </aside>
+
+    <section class="card" role="region" aria-label="Área de login">
+      <h2>Entrar</h2>
+      <p class="sub">Use seu e-mail e senha para acessar</p>
+
+      <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+        <div class="form-group">
+          <span class="icon-left" aria-hidden="true">📧</span>
+          <div class="input">
+            <input id="loginEmail" name="email" type="email" placeholder="E-mail" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="icon-left" aria-hidden="true">🔒</span>
+          <div class="input">
+            <input id="loginPassword" name="password" type="password" placeholder="Senha" required minlength="6">
+            <button type="button" class="show-pass" onclick="togglePassword('loginPassword')" aria-label="Mostrar senha">Mostrar</button>
+          </div>
+        </div>
+
+        <button class="btn" type="button" onclick="window.location.href='Home.html'">Entrar</button>
+
+        <div class="foot">
+          <div><label style="cursor:pointer"><input type="checkbox" id="remember"> Manter conectado</label></div>
+          <div><a href="#" onclick="alert('Redefinir senha demo');return false;">Esqueceu a senha?</a></div>
+        </div>
+
+        <p style="margin-top:16px;font-size:14px;color:var(--muted)">Não tem conta? <a href="cadastro.html">Criar conta</a></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
+    

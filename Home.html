@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>UCB - Inovações Smart Assistant</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #333;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px 20px 20px;
+    }
+
+    header {
+      background: #fff;
+      border-radius: 18px;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      margin-bottom: 22px;
+    }
+    
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .logo {
+      font-weight: 700;
+      font-size: 20px;
+      color: #667eea;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 16px;
+    }
+    
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #172033;
+      transition: color 0.3s;
+    }
+    
+    .nav-links a:hover {
+      color: #667eea;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #667eea, #764ba2);
+      border-radius: 20px;
+      padding: 40px;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    
+    .hero h1 {
+      margin: 0;
+      font-size: 36px;
+      font-weight: 700;
+    }
+    
+    .hero p {
+      margin: 16px 0 24px 0;
+      opacity: 0.9;
+      font-size: 18px;
+    }
+
+    .content-section {
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+      margin: 28px 0;
+    }
+    
+    .feature-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .quote {
+      background: #f8f9fa;
+      border-left: 4px solid #667eea;
+      padding: 20px;
+      margin: 20px 0;
+      font-style: italic;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid #e6e9ee;
+    }
+    
+    th {
+      background: #667eea;
+      color: #fff;
+      font-weight: 600;
+    }
+    
+    tr:hover {
+      background: #f8f9fa;
+    }
+
+    .media-container {
+      display: flex;
+      gap: 20px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    
+    .media-item {
+      flex: 1;
+      min-width: 300px;
+    }
+    
+    .media-item img, .media-item video {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .media-item audio {
+      width: 100%;
+    }
+
+    .contact-form {
+      background: #f8f9fa;
+      padding: 30px;
+      border-radius: 16px;
+      margin-top: 20px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+    
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #e6e9ee;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    
+    .btn {
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      cursor: pointer;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 768px) {
+      .media-container {
+        flex-direction: column;
+      }
+      
+      .hero h1 {
+        font-size: 28px;
+      }
+      
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="nav-left">
+        <div class="logo">UCB Inovações</div>
+        <nav class="nav-links">
+          <a href="#sobre">Sobre</a>
+          <a href="#funcionalidades">Funcionalidades</a>
+          <a href="#modelos">Modelos</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>UCB - Smart Assistant</h1>
+      <p>Revolucione sua casa com automação inteligente</p>
+          <img src="https://via.placeholder.com/400x250.png?text=UCB+Smart+Assistant" alt="UCB Smart Assistant - Assistente inteligente para automação residencial">
+    </section>
+
+    <section id="sobre" class="content-section">
+      <h2>Sobre o UCB Smart Assistant</h2>
+      <p>O <strong>UCB Smart Assistant</strong> é uma ferramenta desenvolvida pela UCB Inovações para <em>facilitar o dia a dia das pessoas</em>. Nossa solução integra comandos de voz, automação residencial e controle de dispositivos inteligentes.</p>
+      
+      <p>Com o UCB Smart Assistant, você pode <strong>organizar sua rotina</strong>, gerenciar tarefas e controlar dispositivos como luzes, ar-condicionado e sistemas de segurança através de comandos de voz. A tecnologia de reconhecimento de voz garante uma experiência natural.</p>
+
+      <blockquote class="quote">
+        "O UCB-Inovações Smart Assistant revolucionou a forma como interajo com meus dispositivos domésticos. Simplesmente incrível!" – Jane Doe, Analista de TI
+      </blockquote>
+
+      <blockquote class="quote">
+        "A facilidade de uso e a precisão dos comandos de voz são impressionantes. Minha casa nunca foi tão inteligente!" – Carlos Silva, Engenheiro de Software
+      </blockquote>
+    </section>
+
+    <section id="funcionalidades" class="content-section">
+      <h2>Principais Funcionalidades</h2>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>🎤 Comandos de Voz</h3>
+          <p>Controle total através de comandos de voz naturais e intuitivos</p>
+        </div>
+        <div class="feature-card">
+          <h3>🏠 Automação Residencial</h3>
+          <p>Gerencie todos os dispositivos inteligentes da sua casa</p>
+        </div>
+        <div class="feature-card">
+          <h3>🔒 Segurança</h3>
+          <p>Controle sistemas de segurança e monitoramento</p>
+        </div>
+        <div class="feature-card">
+          <h3>⚡ Eficiência Energética</h3>
+          <p>Otimize o consumo de energia dos seus dispositivos</p>
+        </div>
+      </div>
+
+      <h3>Como Configurar</h3>
+      <ol>
+        <li>Conecte à rede Wi-Fi</li>
+        <li>Baixe o aplicativo</li>
+        <li>Configure sua voz</li>
+        <li>Adicione seus dispositivos</li>
+        <li>Personalize comandos</li>
+        <li>Teste as funcionalidades</li>
+      </ol>
+
+      <h3>Especificações Técnicas</h3>
+      <dl>
+        <dt><strong>Processador</strong></dt>
+        <dd>Quad-core ARM Cortex-A78 2.4GHz</dd>
+        
+        <dt><strong>Memória</strong></dt>
+        <dd>4GB RAM + 32GB armazenamento</dd>
+        
+        <dt><strong>Conectividade</strong></dt>
+        <dd>Wi-Fi 6, Bluetooth 5.2, Zigbee</dd>
+        
+        <dt><strong>Microfones</strong></dt>
+        <dd>8 microfones com cancelamento de ruído</dd>
+        
+        <dt><strong>Alto-falante</strong></dt>
+        <dd>Driver 2 polegadas</dd>
+        
+        <dt><strong>Alimentação</strong></dt>
+        <dd>Adaptador 12V/2A com bateria backup</dd>
+      </dl>
+    </section>
+
+    <section id="modelos" class="content-section">
+      <h2>Modelos Disponíveis</h2>
+      
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th>Preço</th>
+              <th>Funcionalidades</th>
+              <th>Disponibilidade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>UCB Smart Basic</strong></td>
+              <td>R$ 299,90</td>
+              <td>Comandos de voz básicos</td>
+              <td>Em estoque</td>
+            </tr>
+            <tr>
+              <td><strong>UCB Smart Pro</strong></td>
+              <td>R$ 499,90</td>
+              <td>Funcionalidades completas</td>
+              <td>Em estoque</td>
+            </tr>
+            <tr>
+              <td><strong>UCB Smart Premium</strong></td>
+              <td>R$ 799,90</td>
+              <td>Pro + suporte 24/7</td>
+              <td>Pré-venda</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>Mídia do Produto</h2>
+      
+      <div class="media-container">
+        <div class="media-item">
+          <h3>Imagens do Produto</h3>
+          <img src="https://via.placeholder.com/400x300.png?text=UCB+Smart+Assistant+Frontal" alt="UCB Smart Assistant - Vista frontal do dispositivo">
+          <img src="https://via.placeholder.com/400x300.png?text=UCB+Smart+Assistant+Ambiente" alt="UCB Smart Assistant - Dispositivo em ambiente doméstico">
+        </div>
+        
+        <div class="media-item">
+          <h3>Vídeo Promocional</h3>
+          <video controls>
+            <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
+            Seu navegador não suporta o elemento de vídeo.
+          </video>
+        </div>
+        
+        <div class="media-item">
+          <h3>Áudio Explicativo</h3>
+          <audio controls>
+            <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+            Seu navegador não suporta o elemento de áudio.
+          </audio>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="content-section">
+      <h2>Entre em Contato</h2>
+      <p>Entre em contato conosco para mais informações.</p>
+      
+      <div class="contact-form">
+        <form>
+          <div class="form-group">
+            <label for="nome">Nome Completo:</label>
+            <input type="text" id="nome" name="nome" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="telefone">Telefone:</label>
+            <input type="tel" id="telefone" name="telefone">
+          </div>
+          
+          <div class="form-group">
+            <label for="modelo">Modelo de Interesse:</label>
+            <select id="modelo" name="modelo">
+              <option value="">Selecione um modelo</option>
+              <option value="basic">UCB Smart Basic</option>
+              <option value="pro">UCB Smart Pro</option>
+              <option value="premium">UCB Smart Premium</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="mensagem">Mensagem:</label>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Conte-nos sobre suas necessidades..."></textarea>
+          </div>
+          
+          <button type="submit" class="btn">Enviar Mensagem</button>
+        </form>
+      </div>
+      
+      <p style="margin-top: 20px;">
+        <strong>Links Úteis:</strong><br>
+        <a href="https://www.ucb.br" target="_blank">Site Oficial UCB</a> | 
+        <a href="#sobre">Voltar ao topo</a> | 
+        <a href="cadastro.html">Cadastro</a> | 
+        <a href="login.html">Login</a>
+      </p>
+    </section>
+  </div>
+
+  <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Voltar ao topo">↑</button>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cadastro — UCB Smart Assistant</title>
+  <link rel="stylesheet" href="estilo1.css">
+</head>
+<body>
+  <main class="auth-wrap" aria-labelledby="titleReg">
+    <aside class="auth-visual" aria-hidden="false">
+      <div class="brand">
+        <div class="logo-box">Logo</div>
+        <div>
+          <div style="font-weight:700;font-size:18px">UCB Smart Assistant</div>
+          <div style="font-size:13px;opacity:0.9">Crie sua conta</div>
+        </div>
+      </div>
+
+      <h1 id="titleReg">Cadastrar</h1>
+      <p class="lead">Crie uma conta para acessar o UCB Smart Assistant e automatizar sua casa.</p>
+    </aside>
+
+    <section class="card" role="region" aria-label="Formulário de cadastro">
+      <h2>Cadastro</h2>
+      <p class="sub">Preencha os dados abaixo</p>
+
+      <form id="registerForm" onsubmit="handleRegister(event)" novalidate>
+        <div class="form-group">
+          <span class="icon-left" aria-hidden="true">👤</span>
+          <div class="input">
+            <input id="regName" name="name" type="text" placeholder="Nome completo" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="icon-left" aria-hidden="true">📧</span>
+          <div class="input">
+            <input id="regEmail" name="email" type="email" placeholder="E-mail" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <span class="icon-left" aria-hidden="true">🔒</span>
+          <div class="input">
+            <input id="regPassword" name="password" type="password" placeholder="Senha (mín. 6 caracteres)" required minlength="6">
+            <button type="button" class="show-pass" onclick="togglePassword('regPassword')" aria-label="Mostrar senha">Mostrar</button>
+          </div>
+        </div>
+
+        <button class="btn" type="button" onclick="window.location.href='Home.html'">Cadastrar</button>
+
+        <p style="margin-top:12px;font-size:14px;color:var(--muted)">Já tem conta? <a href="login.html">Entrar</a></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
