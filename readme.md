@@ -62,4 +62,3 @@ Página web para o UCB Smart Assistant - produto de automação residencial.
 
 ---
 
-Projeto finalizado!
